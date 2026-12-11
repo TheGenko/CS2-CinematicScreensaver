@@ -1,0 +1,73 @@
+// A control with its reset button at the right edge. Reset buttons of nested controls stay in the same column, since
+// nesting only indents on the left.
+.row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.field {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.reset {
+  flex: 0 0 auto;
+  margin-left: 6rem;
+}
+
+.resetButton {
+  width: 28rem;
+  height: 28rem;
+}
+
+// A collapsible group: the header with its reset button at the right edge, like a row, and the content below it at the
+// full width, indented like the settings below a checkbox.
+.group {
+  display: flex;
+  flex-direction: column;
+}
+
+.groupHeader {
+  position: relative;
+
+  // Placed over the game's header row, which spans the full width and draws the expand arrow at its left edge.
+  > .reset {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+}
+
+.groupContent {
+  padding-left: 24rem;
+}
+
+// The header of a checkbox with settings below it: the box in front of the bold label.
+.switchHeader {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 6rem 0;
+}
+
+.switchLabelArea {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-left: 10rem;
+}
+
+.switchLabel {
+  font-weight: bold;
+}
+
+// The settings that belong to a checkbox, below it.
+.children {
+  padding-left: 24rem;
+}
+
+.hint {
+  margin: 2rem 0 6rem 24rem;
+  font-size: 0.85em;
+  opacity: 0.7;
+}

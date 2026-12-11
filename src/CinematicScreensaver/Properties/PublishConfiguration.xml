@@ -1,0 +1,78 @@
+﻿<Publish>
+	<!--
+		Metadata of the mod page on Paradox Mods, read by the toolchain's ModPublisher.
+		File paths are relative to the project folder (src/CinematicScreensaver), the publisher's working directory.
+		Values that are empty or missing are ignored by the publisher.
+	-->
+
+	<!--Id of the published mod. Must stay empty for the first upload (PublishNewMod) and be set for every later
+	    upload (PublishNewVersion, UpdatePublishedConfiguration).-->
+	<ModId Value="171516" />
+	<!--Name of the mod to display to players-->
+	<DisplayName Value="Cinematic Screensaver" />
+	<!--Short description of the mod-->
+	<ShortDescription Value="Sit back and watch your city. Automatic cinematic camera tours plus a tilt-shift miniature look." />
+	<!--Long description of the mod. Supports a minimal Markdown subset. Taken verbatim (not trimmed), so the text
+	    starts right after the opening tag and has no indentation.-->
+	<LongDescription><![CDATA[Loved the cinematic camera in the first Cities: Skylines? Here's the equivalent for CS2. Hit start, lean back and let the camera tour your city on its own. And there are a few extras on top, like a tilt-shift look that makes your city look like a model railway.
+
+## Isn't that what photo mode does?
+
+Not really. Photo mode is great for that one perfect shot, but its camera rides have to be built by hand, keyframe by keyframe, and there's nothing that picks shots for you. Effects like tilt-shift mean fiddling with focus, aperture and lens every single time, and even then the effect often doesn't match what the camera is focused on.
+
+This mod does all of that for you. It picks the shots, flies the camera, and the miniature look just works in every shot without you touching a single slider. The tilt-shift is a custom shader, because the game's built-in one has too many limitations. For example, it focuses on objects close to the camera and only looks right within a narrow sweet spot.
+
+## What you get
+
+**Screensaver**
+
+- Five shot types: flyovers, orbits around buildings, following vehicles, following citizens, and a street drive where the camera races low through the streets
+- Turn each shot type on or off and set how often it shows up
+- Adjust shot length, fade length and speed ranges
+- Your city keeps running. The speed and pause keys still work
+
+**Miniature style**
+
+- Tilt-shift blur with bokeh shaped like a real lens aperture
+- Optional telephoto lens, extra clarity, less haze, vignette and bright out-of-focus highlights
+- Every value can be tweaked and reset with one click
+- Pick one style for the screensaver and a separate one for normal play, photo mode and the cinematic camera
+- Tip: Use the miniature style in the screensaver and pause the game while it's running. This gives you a really nice model railway look
+
+Open the mod's panel with its button in the universal mod menu. A few more options are on the mod's page in the game options.
+
+## Safe to install, safe to remove
+
+- No Harmony patches, no changes to game files or game settings
+- Nothing is stored in your saves, so you can remove the mod any time and your saves load fine without it
+- Everything the mod changes while running (camera, lens, UI, photo mode values) is put back when the screensaver ends, when you load a save and when the mod is unloaded
+- The only leftovers after uninstalling are the mod's own settings file and log. For a totally clean uninstall, delete the folder `ModsSettings\CinematicScreensaver` and the file `Logs\CinematicScreensaver.log` in `%USERPROFILE%\AppData\LocalLow\Colossal Order\Cities Skylines II`]]></LongDescription>
+	<!--Square image. Without it the publisher silently uploads a generic placeholder, so the project's publish
+	    target refuses to run when the file is missing.-->
+	<Thumbnail Value="Properties/Thumbnail.png" />
+	<!--Screenshots of the gallery, 16:9. The gallery shows them in the order of these lines, the first one large.
+	    The files are numbered in the same order.-->
+	<Screenshot Value="Properties/Screenshots/01_miniature_fly2.jpg" />
+	<Screenshot Value="Properties/Screenshots/02_miniature_closeup.jpg" />
+	<Screenshot Value="Properties/Screenshots/03_normal_topdown.jpg" />
+	<Screenshot Value="Properties/Screenshots/04_normal_horizon.jpg" />
+	<Screenshot Value="Properties/Screenshots/05_miniature_overview.jpg" />
+	<Screenshot Value="Properties/Screenshots/06_normal_street.jpg" />
+	<Screenshot Value="Properties/Screenshots/07_miniature_fly1.jpg" />
+	<Screenshot Value="Properties/Screenshots/08_options1.jpg" />
+	<Screenshot Value="Properties/Screenshots/09_options2.jpg" />
+	<!--Tag, can be set multiple times. The publisher always adds "Code Mod", the only tag on Paradox Mods that
+	    fits a code mod. The others describe maps, saves and assets.-->
+	<!--Link to the forum post where the mod can be discussed-->
+	<ForumLink Value="https://forum.paradoxplaza.com/forum/threads/cinematic-screensaver.1954757/" />
+	<!--Version of the mod-->
+	<ModVersion Value="1.0.0" />
+	<!--Recommended version of the base game to use the mod-->
+	<GameVersion Value="1.7.*" />
+	<!--Change log for new version. Supports a minimal Markdown subset. Ignored by the first upload, required by
+	    every later one (PublishNewVersion, UpdatePublishedConfiguration).-->
+	<ChangeLog Value="First release." />
+	<!--External link, can be set multiple times. Supported types are "discord", "github", "youtube", "twitch",
+	    "twitter", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme", "bluesky"-->
+	<ExternalLink Type="github" Url="https://github.com/TheGenko/CS2-CinematicScreensaver" />
+</Publish>

@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Unit tests for the game-independent parts of the mod.
+
+    The tested sources are compiled into this project directly instead of referencing the mod assembly, which
+    depends on the game's assemblies. This also enforces the layering rule: if a file under Core/ or one of the
+    translation tables ever references a game or Unity type, this project stops compiling.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>CinematicScreensaver.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <ModSourceDir>..\..\src\CinematicScreensaver\</ModSourceDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(ModSourceDir)ModInfo.cs" Link="Linked\ModInfo.cs" />
+    <Compile Include="$(ModSourceDir)Core\**\*.cs" Link="Linked\Core\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="$(ModSourceDir)Localization\LocaleKeys.cs" Link="Linked\Localization\LocaleKeys.cs" />
+    <Compile Include="$(ModSourceDir)Localization\Translations.cs" Link="Linked\Localization\Translations.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,22 @@
+# Build output
+bin/
+obj/
+*.user
+.vs/
+.idea/
+
+# UI module
+ui/node_modules/
+ui/build/
+
+# Unity / toolchain artifacts
+Library/
+Logs/
+
+# Never commit decompiled game code
+decomp/
+
+# Unity shader project (shaders/): generated folders and the built bundle
+shaders/Temp/
+shaders/UserSettings/
+shaders/Build/

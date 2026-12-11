@@ -1,0 +1,7 @@
+// The field's own control followed by the reset button, at the right edge of the field like the game's controls.
+.control {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+}

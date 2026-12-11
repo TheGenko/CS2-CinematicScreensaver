@@ -1,0 +1,100 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Configurations>Debug;Release</Configurations>
+    <RootNamespace>CinematicScreensaver</RootNamespace>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+
+    <!-- Mod metadata required for publishing on Paradox Mods. -->
+    <PublishConfigurationPath>Properties\PublishConfiguration.xml</PublishConfigurationPath>
+
+    <!-- The UI module (TypeScript/React) lives outside the C# project and is built by webpack. -->
+    <UIModuleDir>$(MSBuildThisFileDirectory)..\..\ui\</UIModuleDir>
+  </PropertyGroup>
+
+  <!-- The toolchain imports must come after the first PropertyGroup. -->
+  <Import Project="$([System.Environment]::GetEnvironmentVariable('CSII_TOOLPATH', 'EnvironmentVariableTarget.User'))\Mod.props" />
+  <Import Project="$([System.Environment]::GetEnvironmentVariable('CSII_TOOLPATH', 'EnvironmentVariableTarget.User'))\Mod.targets" />
+
+  <ItemGroup>
+    <Reference Include="Game" Private="false" />
+    <Reference Include="Colossal.Core" Private="false" />
+    <Reference Include="Colossal.Collections" Private="false" />
+    <Reference Include="Colossal.Logging" Private="false" />
+    <Reference Include="Colossal.Mathematics" Private="false" />
+    <Reference Include="Colossal.IO.AssetDatabase" Private="false" />
+    <Reference Include="Colossal.UI" Private="false" />
+    <Reference Include="Colossal.UI.Binding" Private="false" />
+    <Reference Include="Colossal.Localization" Private="false" />
+    <Reference Include="Cinemachine" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" Private="false" />
+    <Reference Include="UnityEngine.AssetBundleModule" Private="false" />
+    <Reference Include="Unity.Burst" Private="false" />
+    <Reference Include="Unity.Collections" Private="false" />
+    <Reference Include="Unity.Entities" Private="false" />
+    <Reference Include="Unity.InputSystem" Private="false" />
+    <Reference Include="Unity.Mathematics" Private="false" />
+    <Reference Include="Unity.RenderPipelines.Core.Runtime" Private="false" />
+    <Reference Include="Unity.RenderPipelines.HighDefinition.Runtime" Private="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Update="System" Private="false" />
+    <Reference Update="System.Core" Private="false" />
+    <Reference Update="System.Data" Private="false" />
+  </ItemGroup>
+
+  <!--
+    Shader asset bundle, built by shaders/build-shader-bundle.ps1. Embedded so the mod stays a single assembly;
+    without it the miniature look logs a warning and stays off.
+  -->
+  <PropertyGroup>
+    <ShaderBundlePath>$(MSBuildThisFileDirectory)..\..\shaders\Build\cinematicscreensaver-shaders</ShaderBundlePath>
+  </PropertyGroup>
+  <ItemGroup Condition="Exists('$(ShaderBundlePath)')">
+    <EmbeddedResource Include="$(ShaderBundlePath)" LogicalName="CinematicScreensaver.Shaders.bundle" />
+  </ItemGroup>
+
+  <!--
+    The bundle is a build output and not committed. Debug builds work without it, but a release build (which the
+    publish profiles use) must never ship a mod that silently lacks the miniature look. Runs after the toolchain has
+    set NeedBuild, which is false when only the published metadata is updated.
+  -->
+  <Target Name="RequireShaderBundle" AfterTargets="BuildGetFullPaths" Condition="'$(Configuration)' == 'Release' AND '$(NeedBuild)' == 'true'">
+    <Error Condition="!Exists('$(ShaderBundlePath)')" Text="Shader bundle not found at '$(ShaderBundlePath)'. Run shaders/build-shader-bundle.ps1 before a release build." />
+  </Target>
+
+  <!--
+    Without the thumbnail named in PublishConfiguration.xml the ModPublisher silently uploads a generic placeholder.
+    ModPublisherCommand is set only by the publish profiles, so normal builds are not affected; the check runs before
+    the build so a publish fails fast.
+  -->
+  <PropertyGroup>
+    <ModThumbnailPath>$(MSBuildThisFileDirectory)Properties\Thumbnail.png</ModThumbnailPath>
+  </PropertyGroup>
+  <Target Name="RequireThumbnail" BeforeTargets="BeforeBuild" Condition="'$(ModPublisherCommand)' != ''">
+    <Error Condition="!Exists('$(ModThumbnailPath)')" Text="Thumbnail not found at '$(ModThumbnailPath)'. Paradox Mods needs a square thumbnail; add it before publishing." />
+  </Target>
+
+  <ItemGroup>
+    <None Include="$(ModPropsFile)" Link="Properties\Mod.props" />
+    <None Include="$(ModTargetsFile)" Link="Properties\Mod.targets" />
+  </ItemGroup>
+
+  <!--
+    Builds the UI module after the toolchain has deployed the assembly. It has to run after DeployWIP,
+    because DeployWIP wipes the deploy directory that webpack writes into.
+    Pass -p:SkipUIBuild=true to build only the C# part. The deployed mod then has no UI module (no button, no
+    panel) until the next full build, so this is meant for compile checks only.
+  -->
+  <Target Name="BuildUIModule" AfterTargets="DeployWIP" Condition="'$(NeedBuild)' == 'true' AND '$(SkipUIBuild)' != 'true'">
+    <Exec Command="npm ci" WorkingDirectory="$(UIModuleDir)" Condition="!Exists('$(UIModuleDir)node_modules')" />
+    <Exec Command="npm run build" WorkingDirectory="$(UIModuleDir)" />
+  </Target>
+
+  <Target Name="ReportSkippedUIModule" AfterTargets="DeployWIP" Condition="'$(NeedBuild)' == 'true' AND '$(SkipUIBuild)' == 'true'">
+    <Message Importance="high" Text="UI module skipped: the deployed mod has no button or panel until the next full build." />
+  </Target>
+
+</Project>

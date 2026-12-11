@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Movie camera: two film reels above a camera body with a lens hood. Single colour so the game can tint it. -->
+  <circle cx="10" cy="8" r="4.5" fill="#ffffff"/>
+  <circle cx="20.5" cy="8" r="4.5" fill="#ffffff"/>
+  <rect x="3" y="14" width="20" height="12" rx="2" fill="#ffffff"/>
+  <path d="M23 18.5 L30 14.5 V25.5 L23 21.5 Z" fill="#ffffff"/>
+</svg>

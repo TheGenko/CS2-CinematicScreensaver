@@ -1,0 +1,27 @@
+.title {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+// Marks where a style is applied, next to its name.
+.badge {
+  margin-left: 8rem;
+  padding: 1rem 6rem;
+  border-radius: 3rem;
+  font-size: 0.8em;
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin: 4rem 0 8rem;
+}
+
+.previewHint {
+  margin-bottom: 4rem;
+  font-size: 0.85em;
+  opacity: 0.7;
+}

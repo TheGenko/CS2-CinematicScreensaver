@@ -1,0 +1,32 @@
+// Placed to the left of the universal mod menu, which occupies the right edge of the screen.
+.panel {
+  position: absolute;
+  top: 100rem;
+  right: 420rem;
+  width: 460rem;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+}
+
+// The panel's name and, right after it, the reset of all its settings.
+.header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.tabBar {
+  flex: 0 0 auto;
+}
+
+// Only the tab's content scrolls; title, start button and tabs stay in view. The height keeps the whole panel above
+// the game's bottom toolbar on a 1080rem high screen: 100rem offset + about 200rem for title, start button and tabs
+// + this + about 180rem for the toolbar.
+.tabContent {
+  flex: 1 1 auto;
+  max-height: 560rem;
+}
